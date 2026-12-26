@@ -73,7 +73,7 @@ export function Header({ locale, page }: Props) {
 
         <div className="header-actions">
           <div className="lang" ref={langWrap}>
-            <button type="button" className="icon-btn lang-btn" aria-expanded={langOpen} aria-controls="lang-list" aria-label={t.a11y.langMenu} onClick={() => setLangOpen((v) => !v)}>
+            <button type="button" className="icon-btn lang-btn" aria-expanded={langOpen} aria-controls="lang-list" aria-label={`${locale.toUpperCase()}, ${t.a11y.langMenu}`} onClick={() => setLangOpen((v) => !v)}>
               <Globe className="lang-globe" aria-hidden="true" />
               <span>{locale.toUpperCase()}</span>
               <ChevronDown className="lang-chev" aria-hidden="true" />
