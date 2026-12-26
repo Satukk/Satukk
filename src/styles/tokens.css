@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Satuk tasarim tokenlari — TEK YER. Renk, tipografi, bosluk, yaricap.
+   Degerler stil rehberindeki (stil_rehberi.psd) tasarimdan alinmistir.
+   ========================================================================== */
+
+:root {
+  /* Tipografi */
+  --font-head: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --fs-h1: 2.25rem;     /* 36 / mobil  */
+  --lh-h1: 2.625rem;    /* 42 */
+  --fs-h2: 1.75rem;     /* 28 */
+  --lh-h2: 2.125rem;    /* 34 */
+  --fs-h3: 1.375rem;    /* 22 */
+  --lh-h3: 1.875rem;    /* 30 */
+  --fs-body: 1rem;
+  --lh-body: 1.625rem;
+  --fs-lead: 1.125rem;  /* 18 */
+  --lh-lead: 1.75rem;   /* 28 */
+  --fs-small: 0.8125rem; /* 13 */
+  --lh-small: 1.25rem;  /* 20 */
+
+  /* Yaricap */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* Bosluk */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* Yerlesim */
+  --container: 1200px;
+  --gutter: 20px;
+  --header-h: 72px;
+  --touch: 44px;   /* en kucuk dokunma alani */
+  --btn-h: 48px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --fs-h2: 2rem; --lh-h2: 2.5rem; --fs-lead: 1.25rem; --lh-lead: 2rem; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --fs-h1: 3.5rem; --lh-h1: 4rem;       /* 56 / 64 */
+    --fs-h2: 2.5rem; --lh-h2: 3rem;       /* 40 / 48 */
+    --fs-h3: 1.75rem; --lh-h3: 2.25rem;   /* 28 / 36 */
+    --header-h: 88px;
+  }
+}
+@media (min-width: 1440px) { :root { --gutter: 0px; } }
+
+/* ---- Koyu tema (varsayilan) ---- */
+:root,
+:root[data-theme='dark'] {
+  --bg: #0a0f1e;
+  --surface: #121a30;
+  --surface-2: #1a2440;
+  --line: #2a3558;
+  --text: #eef2ff;
+  --muted: #93a0c4;
+  --primary: #ffb547;
+  --primary-hover: #ffc76f;
+  --primary-text: #1b1200;
+  --secondary: #3ddbc8;
+  --danger: #ff6b7a;
+  --success: #4ade80;
+  --focus: #7aa2ff;
+  --glow: #ffb547;
+  --accent-text: #ffb547;       /* kucuk vurgu yazilari */
+  --disabled-bg: #1a2440;
+  --disabled-text: #5e6b91;
+  --card-shadow: none;
+  --toggle-off-knob: #93a0c4;
+  --hero-glow: rgba(61, 91, 217, 0.16);
+  --cta-from: #1b2750;
+  --cta-to: #2a2145;
+  --cta-border: #2a3558;
+  color-scheme: dark;
+}
+
+/* ---- Acik tema ---- */
+:root[data-theme='light'] {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-2: #efebe1;
+  --line: #ddd6c6;
+  --text: #121a2f;
+  --muted: #566080;
+  --primary: #ffb020;
+  --primary-hover: #f0a00a;
+  --primary-text: #1b1200;
+  --secondary: #0b7f73;
+  --danger: #d93b4c;
+  --success: #1e9e54;
+  --focus: #2f5bff;
+  --glow: #ffb020;
+  --accent-text: #8a5a00;
+  --disabled-bg: #e8e3d6;
+  --disabled-text: #9a9484;
+  --card-shadow: 0 10px 28px rgba(60, 40, 10, 0.1);
+  --toggle-off-knob: #566080;
+  --hero-glow: rgba(61, 91, 217, 0);
+  --cta-from: #18233f;
+  --cta-to: #2a3c6b;
+  --cta-border: #18233f;
+  color-scheme: light;
+}
+
+/* JS kapaliyken sistem temasini izle */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f6f3ec; --surface: #ffffff; --surface-2: #efebe1; --line: #ddd6c6;
+    --text: #121a2f; --muted: #566080; --primary: #ffb020; --primary-hover: #f0a00a;
+    --secondary: #0b7f73; --danger: #d93b4c; --success: #1e9e54; --focus: #2f5bff;
+    --glow: #ffb020; --accent-text: #8a5a00; --disabled-bg: #e8e3d6; --disabled-text: #9a9484;
+    --card-shadow: 0 10px 28px rgba(60, 40, 10, 0.1); --toggle-off-knob: #566080;
+    --hero-glow: rgba(61, 91, 217, 0); --cta-from: #18233f; --cta-to: #2a3c6b; --cta-border: #18233f;
+    color-scheme: light;
+  }
+}
