@@ -31,7 +31,7 @@
 .hero-hint { order: 3; }
 @media (min-width: 1024px) {
   .hero-visual { position: relative; }
-  .hero-room-card { justify-self: end; max-width: 280px; margin-top: -24px; position: relative; z-index: 2; }
+  .hero-room-card { justify-self: end; max-width: 280px; position: relative; z-index: 2; }
   .hero-hint { justify-self: start; }
 }
 

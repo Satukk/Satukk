@@ -1,0 +1,21 @@
+# Satuk
+
+> Satuk is a smart home control demo: turn lights and smart plugs on or off from one screen. It is a student final project (Akdeniz University, Web Design Fundamentals course). The control panel runs in demo mode; device state is kept in the browser.
+> Satuk, tek ekrandan isik ve akilli priz kontrolu sunan bir akilli ev demosudur. Akdeniz Universitesi Web Tasariminin Temelleri dersi final projesidir. Kontrol paneli demo modunda calisir; cihaz durumu tarayicida saklanir.
+
+## Turkish pages
+- [Ana sayfa](/): Tanitim, ozellikler, nasil calisir, 3B ev maketi
+- [Kontrol paneli](/panel/): Oda isiklari, prizler, sahneler, etkinlik gecmisi
+- [Iletisim](/iletisim/): Iletisim formu
+- [Sik sorulan sorular](/sss/)
+- [Gizlilik](/gizlilik/)
+
+## English pages
+- [Home](/en/): Intro, features, how it works, 3D house model
+- [Control panel](/en/panel/): Room lights, plugs, scenes, activity log
+- [Contact](/en/contact/): Contact form
+- [FAQ](/en/faq/)
+- [Privacy](/en/privacy/)
+
+## Optional
+- [Sitemap](/sitemap.xml)
