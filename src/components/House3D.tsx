@@ -12,7 +12,7 @@ import type { Theme } from '@/lib/theme';
 export interface House3DHandle { rotate(deltaRad: number): void }
 interface Props {
   theme: Theme;
-  lights: Record<RoomId, boolean>;
+  levels: Record<RoomId, number>; // 0 = kapali, 0..1 = parlaklik
   reducedMotion: boolean;
   onPick(room: RoomId): void;
   onReady(): void;
@@ -37,15 +37,15 @@ function radial(color: string, size = 128) {
   const tex = new CanvasTexture(c); tex.colorSpace = SRGBColorSpace; return tex;
 }
 
-export const House3D = forwardRef<House3DHandle, Props>(function House3D({ theme, lights, reducedMotion, onPick, onReady, onFail, labels }, ref) {
+export const House3D = forwardRef<House3DHandle, Props>(function House3D({ theme, levels, reducedMotion, onPick, onReady, onFail, labels }, ref) {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{ rotate(d: number): void; setLights(l: Record<RoomId, boolean>): void } | null>(null);
+  const api = useRef<{ rotate(d: number): void; setLevels(l: Record<RoomId, number>): void } | null>(null);
   const cb = useRef({ onPick, onReady, onFail, labels });
   cb.current = { onPick, onReady, onFail, labels };
-  const lightsRef = useRef(lights); lightsRef.current = lights;
+  const levelsRef = useRef(levels); levelsRef.current = levels;
 
   useImperativeHandle(ref, () => ({ rotate: (d) => api.current?.rotate(d) }), []);
-  useEffect(() => { api.current?.setLights(lights); }, [lights]);
+  useEffect(() => { api.current?.setLevels(levels); }, [levels]);
 
   useEffect(() => {
     const el = host.current; if (!el) return;
@@ -122,7 +122,7 @@ export const House3D = forwardRef<House3DHandle, Props>(function House3D({ theme
       const lampM = new MeshBasicMaterial({ color: 0xfff3d6, transparent: true, opacity: 0 }); disposables.push(lampM);
       const lamp = new Mesh(new SphereGeometry(0.07, 12, 12), lampM); disposables.push(lamp.geometry); lamp.position.set(cx, 1.9, cy); house.add(lamp);
       const hit = new Mesh(boxGeo(r.x1 - r.x0, WALL_H, r.y1 - r.y0), hitMat); hit.position.set(cx, WALL_H / 2, cy); hit.userData.room = id; house.add(hit);
-      roomRt[id] = { pl, floor: floorM, halo: haloM, lamp: lampM, v: 0, target: lightsRef.current[id] ? 1 : 0, hit };
+      roomRt[id] = { pl, floor: floorM, halo: haloM, lamp: lampM, v: 0, target: levelsRef.current[id], hit };
       (halo as Mesh & { userData: { billboard?: boolean } }).userData.billboard = true;
     }
 
@@ -177,7 +177,7 @@ export const House3D = forwardRef<House3DHandle, Props>(function House3D({ theme
     function kick() { if (!running && visible) { running = true; raf = requestAnimationFrame(frame); } return Promise.resolve(); }
     api.current = {
       rotate(d) { userTouched = true; yawTarget += d; void kick(); },
-      setLights(l) { for (const id of ROOM_IDS) roomRt[id].target = l[id] ? 1 : 0; void kick(); },
+      setLevels(l) { for (const id of ROOM_IDS) roomRt[id].target = l[id]; void kick(); },
     };
 
     // etkilesim

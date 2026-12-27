@@ -101,7 +101,7 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 :root[data-theme='light'] .poster-light { display: block; }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) .poster-dark { display: none; } :root:not([data-theme]) .poster-light { display: block; } }
 .poster-glow { animation: fade-in 400ms var(--ease) both; pointer-events: none; }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: var(--lv, 1); } }
 .house-3d { opacity: 0; }
 .house[data-mode='3d'] .house-3d { opacity: 1; transition: opacity 300ms var(--ease); }
 .house-labels { position: absolute; inset: 0; pointer-events: none; }

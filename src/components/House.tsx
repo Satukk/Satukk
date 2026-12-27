@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { RotateCcw, RotateCw } from 'lucide-react';
 import { useDevices, ROOM_IDS, type RoomId } from '@/lib/devices';
@@ -61,6 +61,13 @@ export function House({ locale }: { locale: Locale }) {
     if (e.key === 'ArrowRight') { e.preventDefault(); rotate(0.3); }
   };
 
+  // acik odanin isik seviyesi: parlaklik % -> 0..1 (kapaliysa 0)
+  const levels = useMemo(() => {
+    const o = {} as Record<RoomId, number>;
+    for (const r of ROOM_IDS) o[r] = state.lights[r] ? Math.pow(Math.min(100, Math.max(5, state.brightness[r])) / 100, 0.8) : 0;
+    return o;
+  }, [state.lights, state.brightness]);
+
   const is3d = mode === '3d';
   const showCanvas = mode === 'loading' || mode === '3d';
 
@@ -71,11 +78,11 @@ export function House({ locale }: { locale: Locale }) {
           <img className="poster-dark" src="/3d/ev-dark.webp" width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
           <img className="poster-light" src="/3d/ev-light.webp" width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
           {ROOM_IDS.map((r) => state.lights[r] && (
-            <img key={r} className="poster-glow" src={`/3d/ev-${theme}-isik-${r}.webp`} width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
+            <img key={r} className="poster-glow" style={{ ['--lv' as string]: levels[r] }} src={`/3d/ev-${theme}-isik-${r}.webp`} width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
           ))}
         </div>
         {showCanvas && (
-          <House3D ref={handle} theme={theme} lights={state.lights} reducedMotion={reduced} labels={labelEls}
+          <House3D ref={handle} theme={theme} levels={levels} reducedMotion={reduced} labels={labelEls}
             onPick={toggleLight} onReady={() => setMode('3d')} onFail={() => setMode('failed')} />
         )}
         <div className="house-labels">
