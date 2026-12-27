@@ -65,7 +65,7 @@ const tr = {
   contact: {
     eyebrow: 'İletişim', title: 'Bize yaz, yardımcı olalım', text: 'Kurulum, cihaz seçimi ya da panel hakkında aklına takılan her şeyi sorabilirsin. Genelde bir iş günü içinde dönüş yaparız.',
     mobileTitle: 'Bize yaz, yardımcı olalım', mobileText: 'Aklına takılanı sor, bir iş günü içinde dönelim.',
-    info: [['E-posta', 'merhaba@satuk.example'], ['Konum', 'Antalya, Türkiye'], ['Yanıt süresi', 'Hafta içi 09:00 - 18:00']],
+    info: [['E-posta', 'atmacabugra501@gmail.com'], ['Konum', 'Antalya, Türkiye'], ['Yanıt süresi', 'Hafta içi 09:00 - 18:00']],
     formTitle: 'Mesaj gönder', name: 'Ad soyad', namePh: 'Adın ve soyadın', email: 'E-posta', emailPh: 'ornek@satuk.com', topic: 'Konu',
     topics: ['Kurulum', 'Cihaz seçimi', 'Panel', 'Diğer'], topicPh: 'Kurulum, cihaz, panel…', message: 'Mesajın', messagePh: 'Bize ne söylemek istersin?',
     consent: 'Gizlilik metnini okudum ve kabul ediyorum.', consentLink: 'Gizlilik metnini', submit: 'Mesajı gönder', sending: 'Gönderiliyor…', allRequired: 'Tüm alanlar zorunludur. Genelde bir iş günü içinde döneriz.',
@@ -167,7 +167,7 @@ const en: Dict = {
   contact: {
     eyebrow: 'Contact', title: 'Write to us, we will help', text: 'Ask anything about setup, device choice or the panel. We usually reply within one business day.',
     mobileTitle: 'Write to us, we will help', mobileText: 'Ask what is on your mind, we reply within a business day.',
-    info: [['Email', 'merhaba@satuk.example'], ['Location', 'Antalya, Türkiye'], ['Response time', 'Weekdays 09:00 - 18:00']],
+    info: [['Email', 'atmacabugra501@gmail.com'], ['Location', 'Antalya, Türkiye'], ['Response time', 'Weekdays 09:00 - 18:00']],
     formTitle: 'Send a message', name: 'Full name', namePh: 'Your full name', email: 'Email', emailPh: 'name@satuk.com', topic: 'Topic',
     topics: ['Setup', 'Device choice', 'Panel', 'Other'], topicPh: 'Setup, device, panel…', message: 'Your message', messagePh: 'What would you like to tell us?',
     consent: 'I have read and accept the privacy notice.', consentLink: 'privacy notice', submit: 'Send message', sending: 'Sending…', allRequired: 'All fields are required. We usually reply within one business day.',
