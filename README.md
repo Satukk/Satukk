@@ -2,7 +2,7 @@
 
 Satuk, evdeki isiklari ve akilli prizleri tek ekrandan acip kapatmak icin tasarlanmis bir akilli ev sitesidir. Akdeniz Universitesi "Web Tasariminin Temelleri" dersi final projesidir. Site iki bolumden olusur: tanitim sayfalari ve bir kontrol paneli. Tasarim once Photoshop'ta (mobil oncelikli) hazirlandi, site bu tasarima gore yapildi.
 
-Canli site: https://BURAYA-CANLI-ADRES-YAZILACAK
+Canli site: https://ev.satukblog.site/
 
 ## Ozellikler
 
