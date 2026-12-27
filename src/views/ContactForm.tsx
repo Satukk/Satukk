@@ -9,7 +9,8 @@ import { pathFor, type Locale } from '@/lib/site';
 type Field = 'name' | 'email' | 'topic' | 'message' | 'consent';
 type Errors = Partial<Record<Field, string>>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '188ecda0-e97e-4513-b80a-8cd91be49fcf'; // Web3Forms anahtari herkese aciktir (sayfada gorunmesi normal)
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || (W3F_KEY ? 'https://api.web3forms.com/submit' : undefined);
 
 export function ContactForm({ locale }: { locale: Locale }) {
   const t = getDict(locale); const e = t.contact.errors;
@@ -38,8 +39,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
     setStatus('sending');
     try {
       if (ENDPOINT) {
-        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(fd)) });
+        const data: Record<string, FormDataEntryValue> = Object.fromEntries(fd);
+        if (W3F_KEY) { data.access_key = W3F_KEY; data.subject = `Satuk iletisim: ${String(data.topic)}`; data.from_name = String(data.name); }
+        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         if (!res.ok) throw new Error(String(res.status));
+        const out = await res.json().catch(() => ({ success: true }));
+        if (out && out.success === false) throw new Error('rejected');
       } else await new Promise((r) => setTimeout(r, 700)); // endpoint yoksa demo gonderim
       setStatus('done');
     } catch { setStatus('failed'); }
