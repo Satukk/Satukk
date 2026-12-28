@@ -75,8 +75,8 @@ export function House({ locale }: { locale: Locale }) {
     <div className="house" data-mode={mode}>
       <div ref={stage} className="house-stage" onPointerEnter={activate} onPointerDown={activate} onFocus={activate} onKeyDown={onKey}>
         <div className="house-poster" data-hidden={is3d} role="img" aria-label={t.a11y.houseImg} onClick={posterClick}>
-          <img className="poster-dark" src="/3d/ev-dark.webp" width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
-          <img className="poster-light" src="/3d/ev-light.webp" width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
+          <img className="poster-dark" src="/3d/ev-dark.webp" width={POSTER.w} height={POSTER.h} alt="" loading="lazy" decoding="async" />
+          <img className="poster-light" src="/3d/ev-light.webp" width={POSTER.w} height={POSTER.h} alt="" loading="lazy" decoding="async" />
           {ROOM_IDS.map((r) => state.lights[r] && (
             <img key={r} className="poster-glow" style={{ ['--lv' as string]: levels[r] }} src={`/3d/ev-${theme}-isik-${r}.webp`} width={POSTER.w} height={POSTER.h} alt="" decoding="async" />
           ))}
