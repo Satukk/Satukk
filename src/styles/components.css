@@ -71,7 +71,8 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .check input:checked { background: var(--primary); border-color: var(--primary); }
 .check input:checked::after { content: ''; width: 6px; height: 12px; border: solid var(--primary-text); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
 .check input[aria-invalid='true'] { border-color: var(--danger); }
-.check label { font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); padding-top: 2px; }
+.check label { font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); padding: 10px 0; }
+.check input { margin-top: 8px; }
 .check label a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Rozet / chip ---------- */

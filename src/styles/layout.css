@@ -65,10 +65,11 @@
 /* ---------- Alt bilgi ---------- */
 .site-footer { margin-top: 96px; padding-block: 48px 32px; border-top: 1px solid var(--line); }
 .footer-grid { display: grid; gap: 32px; }
+.footer-brand > a { display: inline-flex; align-items: center; min-height: var(--touch); justify-self: start; }
 .footer-brand { display: grid; gap: 16px; align-content: start; max-width: 340px; font-size: 0.9375rem; line-height: 1.5rem; }
 .footer-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
 .footer-h { font-family: var(--font-head); font-size: 1rem; line-height: 1.5rem; font-weight: 700; margin-bottom: 12px; }
-.footer-cols li a { display: inline-flex; align-items: center; min-height: 34px; color: var(--muted); font-size: 0.9375rem; }
+.footer-cols li a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--muted); font-size: 0.9375rem; }
 .footer-cols li a:hover, .footer-cols li a[aria-current='true'] { color: var(--text); }
 .footer-bottom { display: flex; flex-direction: column; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; }
 @media (min-width: 768px) {
